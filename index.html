@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delicious Bites - რესტორანი</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">Delicious Bites</div>
+    <div class="nav-links">
+      <a href="#home">მთავარი</a>
+      <a href="#menu">მენიუ</a>
+      <a href="#register">რეგისტრაცია</a>
+      <a href="login.html">შესვლა</a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>გემრიელი მომენტები</h1>
+    <p>აღმოაჩინე საუკეთესო კერძები</p>
+    <button class="btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">მენიუს ნახვა</button>
+  </div>
+</section>
+
+<!-- Menu -->
+<section id="menu">
+  <h2>ჩვენი მენიუ</h2>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterCategory('all')">ყველა</button>
+    <button class="tab-btn" onclick="filterCategory('spicy')">🌶️ წიწაკიანი</button>
+    <button class="tab-btn" onclick="filterCategory('nonspicy')">უწიწაკო</button>
+    <button class="tab-btn" onclick="filterCategory('vegan')">🌿 ვეგანური</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid"></div>
+  
+  <div style="text-align:center; margin-top:40px;">
+    <button id="loadMoreBtn" class="btn" onclick="loadMoreDishes()">მეტი კერძების ჩვენება</button>
+  </div>
+</section>
+
+<!-- Registration -->
+<section id="register">
+  <div class="form-container">
+    <h2>რეგისტრაცია</h2>
+    <input type="text" id="reg-name" placeholder="სრული სახელი" required/>
+    <input type="email" id="reg-email" placeholder="ელ-ფოსტა" required/>
+    <input type="password" id="reg-password" placeholder="პაროლი (მინ. 6 სიმბოლო)" required/>
+    <button onclick="registerUser()">დარეგისტრირდი</button>
+    <p id="reg-message"></p>
+  </div>
+</section>
+
+<!-- Cart -->
+<div id="cart">
+  <button onclick="toggleCart()" style="float:right;background:#ef5350;color:white;border:none;width:45px;height:45px;border-radius:50%;font-size:1.6rem;cursor:pointer;">×</button>
+  <h2>თქვენი კალათა</h2>
+  <ul id="cart-items"></ul>
+  <p id="cart-total" style="font-size:1.6rem;font-weight:bold;text-align:right;">Total: 0 ₾</p>
+</div>
+
+<button id="cart-toggle" onclick="toggleCart()">
+  🛒 კალათა (<span id="cart-count">0</span>)
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>

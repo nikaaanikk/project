@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delicious Bites - შესვლა</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="logo">Delicious Bites</div>
+    <div class="nav-links">
+      <a href="index.html">მთავარი</a>
+      <a href="index.html#menu">მენიუ</a>
+      <a href="index.html#register">რეგისტრაცია</a>
+      <a href="login.html">შესვლა</a>
+    </div>
+  </div>
+</header>
+
+<div class="form-container" style="max-width:460px;margin:100px auto;">
+  <h2>შესვლა</h2>
+  <input type="email" id="login-email" placeholder="ელ-ფოსტა" />
+  <input type="password" id="login-password" placeholder="პაროლი" />
+  <button onclick="loginUser()">შესვლა</button>
+  <p id="login-message" style="text-align:center;margin-top:15px;"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
